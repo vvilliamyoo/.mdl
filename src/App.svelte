@@ -264,6 +264,7 @@
 <input 
     type="file" 
     bind:this={fileInputRef} 
+    tabindex="-1"
     accept=".md" 
     aria-hidden="true"
     style="position: absolute; width: 0; height: 0; opacity: 0; overflow: hidden; pointer-events: none;" 

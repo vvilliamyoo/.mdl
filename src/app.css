@@ -1,27 +1,22 @@
-/* =========================================
-   Theme Tokens
-   ========================================= */
+/* Theme Tokens */
 :root {
-  /* Blur */
-  --blur: blur(16px);
-
   /* Shadow */
   --shadow: 0 4px 12px rgb(0 0 0 / 30%);
 
   /* Colors */
-  --dark-accent-color: rgb(from var(--accent-color) r g b / 30%);
-  --light-accent-color: rgb(from var(--accent-color) r g b / 50%);
+  --dark-accent-color: color-mix(in srgb, var(--accent-color), black 50%);
+  --light-accent-color: color-mix(in srgb, var(--accent-color), gray 0%);
 
-  --dark-text-color: rgb(from var(--text-color) r g b / 5%);
-  --light-text-color: rgb(from var(--text-color) r g b / 25%);
+  --dark-text-color: color-mix(in srgb, var(--text-color), black 85%);
+  --light-text-color: color-mix(in srgb, var(--text-color), black 60%);
 
   --green-accent: #a7e6b3;
-  --dark-green-accent: rgb(from var(--green-accent) r g b / 15%);
-  --light-green-accent: rgb(from var(--green-accent) r g b / 40%);
+  --dark-green-accent: color-mix(in srgb, var(--green-accent), black 70%);
+  --light-green-accent: color-mix(in srgb, var(--green-accent), gray 50%);
 
   --red-accent: #ffaaaa;
-  --dark-red-accent: rgb(from var(--red-accent) r g b / 15%);
-  --light-red-accent: rgb(from var(--red-accent) r g b / 40%);
+  --dark-red-accent: color-mix(in srgb, var(--red-accent), black 70%);
+  --light-red-accent: color-mix(in srgb, var(--red-accent), gray 50%);
 
   --dark-logo-color: color-mix(in srgb, var(--accent-color), black 45%);
   --light-logo-color: color-mix(in srgb, var(--accent-color), white 45%);
@@ -33,9 +28,7 @@
   --small-radius: 4px;
 }
 
-/* =========================================
-   Fonts and Typography
-   ========================================= */
+/* Fonts and Typography */
 /* Local font face */
 @font-face {
   font-display: swap;
@@ -57,9 +50,7 @@
   font-family: var(--mono-font, "Source Code Pro", "Courier New", monospace);
 }
 
-/* =========================================
-   Global Resets and Accessibility
-   ========================================= */
+/* Global Resets and Accessibility */
 *,
 *::before,
 *::after {
@@ -91,9 +82,7 @@ body {
   outline-offset: 2px;
 }
 
-/* =========================================
-   Global Scrollbars
-   ========================================= */
+/* Global Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -117,9 +106,7 @@ body {
   background-color: var(--accent-color);
 }
 
-/* =========================================
-   Base Typography and Controls
-   ========================================= */
+/* Base Typography and Controls */
 h2 {
   font-size: 30px;
   font-weight: normal;
@@ -177,6 +164,21 @@ button,
   text-align: center;
   transition: 0.3s ease;
 }
+
+summary,
+label[for],
+.catalog-tag-option,
+input[type="checkbox"],
+input[type="color"],
+select {
+  cursor: pointer;
+}
+
+button:disabled,
+.catalog-actions button:disabled,
+.catalog-duplicate-actions button:disabled {
+  cursor: not-allowed;
+}
 button:active,
 .download-button:active {
   transform: scale(0.95);
@@ -193,9 +195,7 @@ button.quiet-button:active {
   border-color: var(--light-accent-color);
 }
 
-/* =========================================
-   Header and Navigation
-   ========================================= */
+/* Header and Navigation */
 .top-section {
   background: transparent;
   position: sticky;
@@ -204,15 +204,18 @@ button.quiet-button:active {
 }
 
 .top-section nav {
-  border-radius: var(--large-radius);
+  background-color: var(--dark-text-color);
+  border: 1px solid var(--light-text-color);
+  border-radius: var(--medium-radius);
   margin-top: 10px;
   margin-inline: auto;
-  padding: 0 10px;
+  padding: 10px;
   text-align: center;
   width: fit-content;
 }
 
 .top-section nav ul {
+  margin: 0;
   padding: 0;
 }
 .top-section nav li {
@@ -227,7 +230,7 @@ button.quiet-button:active {
 }
 
 .top-section nav li a:hover {
-  transform: scale(2.5);
+  transform: translateY(-2px);
 }
 
 header {
@@ -258,9 +261,7 @@ header h1 {
   scroll-margin-top: 150px;
 }
 
-/* =========================================
-   Page Layout and Footer
-   ========================================= */
+/* Page Layout and Footer */
 .container {
   align-items: center;
   display: flex;
@@ -303,9 +304,7 @@ footer li {
   width: 1px;
 }
 
-/* =========================================
-   Application List
-   ========================================= */
+/* Application List */
 .d-none {
   display: none !important;
 }
@@ -366,9 +365,7 @@ footer li {
   border: 1px solid var(--light-accent-color);
 }
 
-/* =========================================
-   Header Controls and Dropdowns
-   ========================================= */
+/* Header Controls and Dropdowns */
 #header-controls {
   display: flex;
   gap: 10px;
@@ -380,6 +377,8 @@ footer li {
 }
 
 .dropdown-content {
+  background-color: var(--dark-text-color);
+  border: 1px solid var(--light-text-color);
   border-radius: var(--medium-radius);
   display: none;
   flex-direction: column;
@@ -406,11 +405,11 @@ footer li {
   width: 100%;
 }
 
-/* =========================================
-   Configuration Editor
-   ========================================= */
+/* Configuration Editor */
 #floating-action-bar {
   align-items: center;
+  background-color: var(--dark-text-color);
+  border: 1px solid var(--light-text-color);
   border-radius: var(--large-radius);
   bottom: 40px;
   box-shadow: var(--shadow);
@@ -499,6 +498,8 @@ footer li {
 
 #theme-picker-toggle {
   align-items: center;
+  background-color: var(--dark-text-color);
+  border: 1px solid var(--light-text-color);
   border-radius: var(--large-radius);
   box-shadow: var(--shadow);
   cursor: pointer;
@@ -516,7 +517,7 @@ footer li {
 
 #color-picker-bar {
   align-items: center;
-  background-color: var(--window-color);
+  background-color: var(--dark-text-color);
   border: 1px solid var(--light-text-color);
   border-radius: var(--large-radius);
   box-shadow: var(--shadow);
@@ -629,9 +630,7 @@ footer li {
   margin: 12px 0;
 }
 
-/* =========================================
-   Dialogs
-   ========================================= */
+/* Dialogs */
 .catalog-dialog {
   background: var(--window-color);
   border: 1px solid var(--light-text-color);
@@ -657,9 +656,7 @@ footer li {
   background: rgb(0 0 0 / 65%);
 }
 
-/* =========================================
-   Configuration History
-   ========================================= */
+/* Configuration History */
 .history-content {
   display: grid;
   gap: 16px;
@@ -749,10 +746,14 @@ button.history-version-select:active {
   font-weight: bolder;
   max-width: 100%;
   min-width: 1ch;
-  outline: none;
   padding: 2px 0;
   pointer-events: auto;
   width: auto;
+}
+
+.catalog-dialog.history-dialog input.history-rename-input:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
 }
 
 .history-version-time {
@@ -790,12 +791,14 @@ button.history-version-select:active {
 
 /* Version actions and export menu */
 .history-export-menu {
-  background: transparent;
-  border: none;
+  background-color: var(--dark-text-color);
+  border: 1px solid var(--light-text-color);
+  border-radius: var(--medium-radius);
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: max-content;
+  padding: 6px;
   position: absolute;
   top: calc(100% + 4px);
   z-index: 2;
@@ -941,9 +944,7 @@ button.history-delete-button {
   margin: 6px 0 0;
 }
 
-/* =========================================
-   Catalog Dialog Content
-   ========================================= */
+/* Catalog Dialog Content */
 .catalog-tag-option {
   font-size: 12px;
 }
@@ -1138,6 +1139,21 @@ button.history-delete-button {
     width: 100%;
   }
 
+  .top-section nav {
+    margin-inline: 0;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .top-section nav li {
+    margin: 0.25em;
+  }
+
+  .top-section nav li a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
   .app-item {
     align-items: stretch;
     flex-direction: column;
@@ -1150,6 +1166,36 @@ button.history-delete-button {
 
   .app-actions {
     justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .app-actions button,
+  .app-actions a {
+    min-height: 44px;
+  }
+
+  #pm-bar-container {
+    bottom: 0;
+    width: 100%;
+  }
+
+  .pm-bar-instance {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .pm-bar-buttons {
+    justify-content: flex-end;
+  }
+
+  .pm-bar-buttons button {
+    min-height: 44px;
+  }
+
+  .catalog-dialog {
+    border-radius: 0;
+    max-height: 100dvh;
+    padding: 16px;
   }
 
   .history-content {
@@ -1161,9 +1207,7 @@ button.history-delete-button {
   }
 }
 
-/* =========================================
-   Package Manager Bars
-   ========================================= */
+/* Package Manager Bars */
 
 #pm-bar-container {
   border-radius: var(--large-radius);
@@ -1181,6 +1225,8 @@ button.history-delete-button {
 }
 
 .pm-bar-instance {
+  background-color: var(--dark-text-color);
+  border: 1px solid var(--light-text-color);
   align-items: center;
   border-radius: var(--large-radius);
   contain: content;
@@ -1229,39 +1275,17 @@ button.history-delete-button {
   width: 22px;
 }
 
-/* =========================================
-   Progressive Enhancement
-   ========================================= */
-/* Keep the prefixed and standard declarations separate for Lightning CSS. */
-@supports (backdrop-filter: var(--blur)) {
-  #floating-action-bar,
-  #color-picker-bar,
-  #theme-picker-toggle,
-  .add-application-button,
-  .catalog-dialog::backdrop,
-  .dropdown-content,
-  .history-export-menu button,
-  .pm-bar-instance,
-  .top-section nav {
-    backdrop-filter: var(--blur);
-    background-color: transparent;
-    border: 1px solid var(--light-text-color);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
-}
 
-@supports (-webkit-backdrop-filter: var(--blur)) {
-  #floating-action-bar,
-  #color-picker-bar,
-  #theme-picker-toggle,
-  .add-application-button,
-  .catalog-dialog::backdrop,
-  .dropdown-content,
-  .history-export-menu button,
-  .pm-bar-instance,
-  .top-section nav {
-    backdrop-filter: var(--blur);
-    -webkit-backdrop-filter: var(--blur);
-    background-color: transparent;
-    border: 1px solid var(--light-text-color);
+  .top-section nav li a:hover,
+  button:active,
+  .download-button:active {
+    transform: none;
   }
 }

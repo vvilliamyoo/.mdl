@@ -6,7 +6,7 @@ import { expect, test } from "vite-plus/test";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-test("production CSS preserves the standard backdrop filter declaration", async () => {
+test("production CSS avoids backdrop effects and includes mobile and reduced-motion rules", async () => {
   await build({ root: projectRoot });
 
   const assetDirectory = path.join(projectRoot, "dist", "assets");
@@ -14,9 +14,9 @@ test("production CSS preserves the standard backdrop filter declaration", async 
   const css = (
     await Promise.all(cssFiles.map((file) => readFile(path.join(assetDirectory, file), "utf8")))
   ).join("\n");
-  const declarations = css
-    .replace(/@supports[^{}]*\{/g, "")
-    .replaceAll("-webkit-backdrop-filter:var(--blur)", "");
-
-  expect(declarations.includes("backdrop-filter:var(--blur)")).toBe(true);
+  expect(css.includes("backdrop-filter")).toBe(false);
+  expect(css.includes("@media (width<=650px)")).toBe(true);
+  expect(css.includes("min-height:44px")).toBe(true);
+  expect(css.includes("@media (prefers-reduced-motion:reduce)")).toBe(true);
+  expect(css.includes("background-color:var(--dark-text-color)")).toBe(true);
 });
