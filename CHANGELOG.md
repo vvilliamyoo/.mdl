@@ -19,6 +19,21 @@ All notable changes to this project will be documented in this file.
 
 - Introduced error boundaries to gracefully handle unexpected errors within components.
 
+## [2.2.4] - 2026-12-01
+
+### Added
+
+- Added stronger keyboard focus and pointer affordances.
+- Installed [antislop](https://github.com/miqdadbadjuber/anti-slop).
+
+### Changed
+
+- Reworked narrow-screen header, navigation, app actions, package manager bar, and dialogs to reflow without horizontal overflow.
+- Reduced motion and replaced decorative glass with solid surfaces for floating controls, menus, dialogs, and package manager bars after removing backdrop blur.
+- Changed buttons to be opaque.
+- Updated Vite+ to v1.8.0 and dependencies.
+- Removed a decorative package placeholder, kept the file picker out of the tab order, and corrected the package version metadata.
+
 ## [2.2.3] - 2026-11-23
 
 ### Changed
